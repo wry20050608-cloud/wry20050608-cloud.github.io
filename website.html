@@ -1,0 +1,473 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ruiyang Wu | Robotics & Mechanical Engineering</title>
+    <style>
+        :root {
+            --primary-color: #0056b3; /* Professional Blue */
+            --secondary-color: #f4f4f4;
+            --text-dark: #333;
+            --text-light: #666;
+            --white: #ffffff;
+        }
+        
+        body {
+            font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+            line-height: 1.6;
+            margin: 0;
+            padding: 0;
+            color: var(--text-dark);
+            background-color: var(--white);
+        }
+
+        /* Navigation */
+        header {
+            background: var(--white);
+            box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 1000;
+        }
+        
+        nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            max-width: 1100px;
+            margin: 0 auto;
+            padding: 1rem 2rem;
+        }
+
+        .logo {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--primary-color);
+            letter-spacing: -0.5px;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: var(--text-dark);
+            margin-left: 25px;
+            font-weight: 500;
+            font-size: 0.95rem;
+            transition: color 0.3s;
+        }
+
+        .nav-links a:hover {
+            color: var(--primary-color);
+        }
+
+        /* Hero Section */
+        .hero {
+            height: 90vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+            padding: 0 20px;
+            margin-top: 60px;
+        }
+
+        .hero h1 {
+            font-size: 3.5rem;
+            margin-bottom: 15px;
+            color: #1a1a1a;
+        }
+
+        .hero p {
+            font-size: 1.25rem;
+            color: var(--text-light);
+            max-width: 700px;
+            margin-bottom: 40px;
+            line-height: 1.8;
+        }
+
+        .highlight {
+            color: var(--primary-color);
+            font-weight: 600;
+        }
+
+        .btn {
+            display: inline-block;
+            background: var(--primary-color);
+            color: var(--white);
+            padding: 12px 35px;
+            border-radius: 6px;
+            text-decoration: none;
+            font-weight: 600;
+            transition: all 0.3s;
+            box-shadow: 0 4px 6px rgba(0,86,179,0.2);
+        }
+
+        .btn:hover {
+            background: #004494;
+            transform: translateY(-2px);
+            box-shadow: 0 6px 8px rgba(0,86,179,0.3);
+        }
+
+        .status-badge {
+            margin-top: 25px;
+            background: #eef2ff;
+            color: var(--primary-color);
+            padding: 8px 16px;
+            border-radius: 20px;
+            font-size: 0.9rem;
+            font-weight: 600;
+            border: 1px solid #dbeafe;
+        }
+
+        /* Sections */
+        section {
+            padding: 100px 20px;
+            max-width: 1100px;
+            margin: 0 auto;
+        }
+
+        h2 {
+            text-align: center;
+            font-size: 2.5rem;
+            margin-bottom: 60px;
+            color: #1a1a1a;
+            position: relative;
+        }
+        
+        h2::after {
+            content: '';
+            display: block;
+            width: 60px;
+            height: 4px;
+            background: var(--primary-color);
+            margin: 15px auto 0;
+            border-radius: 2px;
+        }
+
+        /* Projects Grid */
+        .project-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 40px;
+        }
+
+        .project-card {
+            background: var(--white);
+            border-radius: 12px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.08);
+            overflow: hidden;
+            transition: transform 0.3s, box-shadow 0.3s;
+            border: 1px solid #eee;
+        }
+
+        .project-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 15px 35px rgba(0,0,0,0.12);
+        }
+
+        /* Video Container - Responsive 16:9 */
+        .video-container {
+            position: relative;
+            padding-bottom: 56.25%; /* 16:9 Aspect Ratio */
+            height: 0;
+            overflow: hidden;
+            background: #000;
+        }
+        
+        .video-container iframe {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            border: 0;
+        }
+
+        .project-info {
+            padding: 25px;
+        }
+
+        .project-info h3 {
+            margin-top: 0;
+            color: #1a1a1a;
+            font-size: 1.4rem;
+            margin-bottom: 10px;
+        }
+
+        .project-info p {
+            color: var(--text-light);
+            font-size: 0.95rem;
+            margin-bottom: 15px;
+        }
+
+        .project-details {
+            list-style: none;
+            padding: 0;
+            margin: 0 0 20px 0;
+        }
+
+        .project-details li {
+            position: relative;
+            padding-left: 20px;
+            margin-bottom: 8px;
+            color: #444;
+            font-size: 0.9rem;
+        }
+
+        .project-details li::before {
+            content: "•";
+            color: var(--primary-color);
+            font-weight: bold;
+            position: absolute;
+            left: 0;
+        }
+
+        .tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+        }
+
+        .tag {
+            background: #f3f4f6;
+            color: #4b5563;
+            padding: 6px 12px;
+            border-radius: 6px;
+            font-size: 0.75rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        /* Skills Section */
+        #skills {
+            background-color: #f9fafb;
+            border-radius: 20px;
+            margin: 40px auto;
+        }
+
+        .skills-container {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 15px;
+            max-width: 900px;
+            margin: 0 auto;
+        }
+
+        .skill-item {
+            background: var(--white);
+            padding: 15px 25px;
+            border-radius: 8px;
+            font-weight: 600;
+            color: #374151;
+            border-left: 4px solid var(--primary-color);
+            box-shadow: 0 2px 5px rgba(0,0,0,0.05);
+            font-size: 0.95rem;
+        }
+
+        /* Footer */
+        footer {
+            background: #111827;
+            color: #d1d5db;
+            text-align: center;
+            padding: 60px 20px;
+            margin-top: 60px;
+        }
+
+        footer h2 {
+            color: var(--white);
+            margin-bottom: 20px;
+        }
+        
+        footer h2::after {
+            background: #374151;
+        }
+
+        .contact-links {
+            margin-top: 30px;
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 20px;
+        }
+
+        .contact-links a {
+            color: #9ca3af;
+            text-decoration: none;
+            font-size: 1.1rem;
+            padding: 10px 20px;
+            border: 1px solid #374151;
+            border-radius: 6px;
+            transition: all 0.3s;
+        }
+
+        .contact-links a:hover {
+            color: var(--white);
+            border-color: var(--white);
+            background: rgba(255,255,255,0.1);
+        }
+
+        .copyright {
+            margin-top: 50px;
+            font-size: 0.85rem;
+            color: #6b7280;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .hero h1 { font-size: 2.5rem; }
+            .nav-links { display: none; } 
+            .logo { margin: 0 auto; }
+            nav { justify-content: center; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Navigation -->
+    <header>
+        <nav>
+            <div class="logo">Ruiyang Wu</div>
+            <div class="nav-links">
+                <a href="#about">About</a>
+                <a href="#projects">Projects</a>
+                <a href="#skills">Skills</a>
+                <a href="#contact">Contact</a>
+            </div>
+        </nav>
+    </header>
+
+    <!-- Hero Section -->
+    <div class="hero" id="about">
+        <h1>Hi, I'm Ruiyang Wu</h1>
+        <p>
+            Mechanical Engineering & Robotics Researcher specializing in 
+            <span class="highlight">Legged Locomotion</span>, 
+            <span class="highlight">Structural Topology Optimization</span>, and 
+            <span class="highlight">Adaptive Control Systems</span>.
+            <br>
+            Passionate about designing robust mobile robots for unstructured environments.
+        </p>
+        <a href="#projects" class="btn">View My Work</a>
+        
+        <div class="status-badge">
+            🚀 Open for Summer Research Assistant (RA) Positions 2026
+        </div>
+    </div>
+
+    <!-- Projects Section -->
+    <section id="projects">
+        <h2>Featured Projects</h2>
+        <div class="project-grid">
+            
+            <!-- Project 1: Wheeled-Legged Robot -->
+            <div class="project-card">
+                <div class="video-container">
+                    <iframe src="https://www.youtube.com/embed/0ZMwUsaTn-8?si=je8CmXuyPtoyTWIQ" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+                </div>
+                <div class="project-info">
+                    <h3>Wheeled-Legged Hybrid Robot</h3>
+                    <p>Designed and fabricated a mobile robot featuring a parallel mechanism and adaptive suspension system for superior terrain adaptability.</p>
+                    <ul class="project-details">
+                        <li>Led mechanical architecture design and transmission system selection.</li>
+                        <li>Performed <strong>Topology Optimization</strong> using Abaqus, reducing weight by 15% while maintaining stiffness.</li>
+                        <li>Implemented motion control algorithms using Python and C++.</li>
+                    </ul>
+                    <div class="tags">
+                        <span class="tag">SolidWorks</span>
+                        <span class="tag">Abaqus FEA</span>
+                        <span class="tag">Parallel Mechanism</span>
+                        <span class="tag">C++ / Python</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Project 2: Firefighting Robot -->
+            <div class="project-card">
+                <div class="video-container">
+                    <iframe src="https://www.youtube.com/embed/HVPJUYuyb5w?si=2XjkDY5nDUw9xcqZ" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+                </div>
+                <div class="project-info">
+                    <h3>Pneumatic Firefighting Reconnaissance Robot</h3>
+                    <p>Developed a tracked robot designed for high-temperature hazardous environments, utilizing pneumatic circuits for critical actuation.</p>
+                    <ul class="project-details">
+                        <li>Designed heat-resistant pneumatic control loops and execution mechanisms.</li>
+                        <li>Optimized tracked chassis geometry for debris traversal.</li>
+                        <li>Executed rapid prototyping via 3D printing and final assembly.</li>
+                    </ul>
+                    <div class="tags">
+                        <span class="tag">Pneumatic Control</span>
+                        <span class="tag">3D Printing</span>
+                        <span class="tag">CAD Design</span>
+                        <span class="tag">Prototyping</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Project 3: Omni-directional Wheelchair -->
+            <div class="project-card">
+                <div class="video-container">
+                    <iframe src="https://www.youtube.com/embed/4fExm7JUrVM?si=ztNUFGSMpEBkK3s3" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+                </div>
+                <div class="project-info">
+                    <h3>Omni-directional Stair-Climbing Wheelchair</h3>
+                    <p>Engineered an adaptive mobility platform capable of climbing stairs, featuring a novel suspension mechanism.</p>
+                    <ul class="project-details">
+                        <li>Innovated an adaptive suspension linkage for enhanced obstacle clearance.</li>
+                        <li>Served as <strong>Lead Mechanical Designer</strong> for RoboMaster team iterations.</li>
+                        <li>Managed the full product lifecycle from conceptual design to field testing.</li>
+                    </ul>
+                    <div class="tags">
+                        <span class="tag">Mechanism Design</span>
+                        <span class="tag">Leadership</span>
+                        <span class="tag">Optimization</span>
+                        <span class="tag">System Integration</span>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- Skills Section -->
+    <section id="skills">
+        <h2>Technical Skills</h2>
+        <div class="skills-container">
+            <div class="skill-item">🛠️ CAD: SolidWorks, AutoCAD</div>
+            <div class="skill-item">📊 Simulation: Abaqus, ANSYS (FEA)</div>
+            <div class="skill-item">💻 Programming: C++, Python, MATLAB</div>
+            <div class="skill-item">🤖 Robotics: ROS, Control Theory</div>
+            <div class="skill-item">🖨️ Manufacturing: 3D Printing, CNC, Laser Cutting</div>
+            <div class="skill-item">⚙️ Core: Mechanism Design, Kinematics</div>
+            <div class="skill-item">📈 Analysis: Topology Optimization</div>
+            <div class="skill-item">🔌 Electronics: PCB Design, Embedded Systems</div>
+        </div>
+    </section>
+
+    <!-- Contact Footer -->
+    <footer id="contact">
+        <h2>Get In Touch</h2>
+        <p style="color: #9ca3af; max-width: 600px; margin: 0 auto;">
+            I am actively seeking Summer Research Assistant opportunities for 2026. 
+            If you are looking for a dedicated researcher with strong skills in mechanical design and robotics, let's connect!
+        </p>
+        
+        <div class="contact-links">
+            <!-- IMPORTANT: Replace with your actual information -->
+            <a href="mailto:your_email@example.com">📧 Email Me</a>
+            <a href="#" target="_blank">💼 LinkedIn</a>
+            <a href="#" target="_blank">🐙 GitHub</a>
+            <a href="#" target="_blank">📄 Download CV</a>
+        </div>
+
+        <div class="copyright">
+            &copy; 2026 Ruiyang Wu. All Rights Reserved.
+        </div>
+    </footer>
+
+</body>
+</html>
